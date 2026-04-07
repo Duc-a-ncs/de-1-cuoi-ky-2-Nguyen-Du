@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Đánh Giá Cuối Kỳ Học Kỳ II - Toán 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                macros: {
+                    frac: ["\\dfrac{#1}{#2}", 2], // Ép phân số luôn hiển thị dạng to (dfrac)
+                    lim: "\\operatorname*{lim}"  // Ép giới hạn (lim) luôn hiển thị cận bên dưới
+                }
+            },
+            chtml: {
+                scale: 1.15, // Phóng to toàn bộ công thức toán lên 15%
+                matchFontHeight: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; }
+        .question-box { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-size: 1.05rem; line-height: 1.6; }
+        .explain-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem; margin-top: 1rem; border-radius: 0 4px 4px 0; display: none; line-height: 1.7; font-size: 1.05rem; }
+        .correct-text { color: #16a34a; font-weight: bold; }
+        .wrong-text { color: #dc2626; font-weight: bold; }
+        input[type="radio"]:disabled { cursor: not-allowed; }
+        input[type="text"]:disabled { background-color: #e5e7eb; cursor: not-allowed; }
+        
+        /* Hiển thị công thức toán học nổi bật và rõ ràng hơn */
+        mjx-container {
+            color: #0c4a6e; /* Màu xanh navy đậm giúp nổi bật công thức so với văn bản thường */
+            font-weight: 500;
+        }
+        mjx-container[display="true"] {
+            margin: 1.5em 0;
+            color: #991b1b; /* Màu đỏ mận cho các công thức đứng riêng biệt */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="max-w-4xl mx-auto py-8 px-4">
+        <!-- Header -->
+        <div class="text-center mb-8 bg-white p-6 rounded-lg shadow-md">
+            <h1 class="text-xl font-bold uppercase">Sở Giáo Dục và Đào Tạo Thành Phố Hồ Chí Minh</h1>
+            <h2 class="text-lg font-bold uppercase text-blue-700">Trường THPT Nguyễn Du</h2>
+            <hr class="my-4 border-gray-300">
+            <h3 class="text-2xl font-bold text-red-600 mb-2">ĐỀ ĐÁNH GIÁ CUỐI KỲ HỌC KỲ II</h3>
+            <p class="font-semibold">Năm học: 2023 - 2024 | Môn: TOÁN 11</p>
+            <p class="text-gray-600">Thời gian: 90 phút | Mã đề thi: 201</p>
+        </div>
+
+        <!-- Kết quả hiển thị sau khi nộp -->
+        <div id="result-board" class="hidden text-center mb-8 bg-green-100 p-6 rounded-lg shadow-md border-2 border-green-500">
+            <h2 class="text-3xl font-bold text-green-700 mb-2">KẾT QUẢ BÀI LÀM</h2>
+            <p class="text-xl">Tổng điểm: <span id="total-score" class="text-2xl font-black text-red-600">0</span> / 16 điểm</p>
+            <p class="text-sm text-gray-600 mt-2">(Phần I: 6đ, Phần II: 4đ, Phần III: 6đ)</p>
+        </div>
+
+        <div id="exam-container">
+            <!-- Render bài thi ở đây -->
+        </div>
+
+        <div class="text-center mt-8">
+            <button id="submit-btn" onclick="submitExam()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-10 rounded-full text-lg shadow-lg transition duration-300">
+                KẾT THÚC BÀI LÀM
+            </button>
+        </div>
+    </div>
+
+<script>
+const examData = {
+    part1: [
+        {
+            q: "Tìm nghiệm của phương trình $3^{x}=\\frac{1}{81}$",
+            options: ["$x=1$.", "$x=-10$.", "$x=-4$.", "$x=2$."],
+            correct: 2,
+            explain: "Ta có: $3^{x}=\\frac{1}{81} \\Leftrightarrow 3^{x} = \\frac{1}{3^4} \\Leftrightarrow 3^{x} = 3^{-4} \\Leftrightarrow x = -4$."
+        },
+        {
+            q: "Cho hình chóp S.ABC có đáy là tam giác vuông tại B, $SA\\perp(ABC)$. Gọi N là trung điểm của cạnh AB. Hình chiếu của điểm C trên mặt phẳng (SAB) là điểm nào dưới đây?",
+            image: "2I.png",
+            options: ["Điểm B.", "Điểm A.", "Điểm N.", "Điểm S."],
+            correct: 0,
+            explain: "Ta có $CB \\perp AB$ (do đáy vuông tại B) và $CB \\perp SA$ (do $SA \\perp (ABC)$). Suy ra $CB \\perp (SAB)$. Vậy hình chiếu vuông góc của điểm C lên mặt phẳng (SAB) chính là điểm B."
+        },
+        {
+            q: "Tính đạo hàm của hàm số $y=4^{x}$",
+            options: ["$y'=\\frac{4^{x}}{\\ln 4}$.", "$y'=4^{x}$.", "$y'=4^{x}\\ln 4$.", "$y'=4^{x}\\log 4$."],
+            correct: 2,
+            explain: "Áp dụng công thức đạo hàm hàm số mũ: $(a^x)' = a^x \\ln a$. Vậy đạo hàm của $y=4^x$ là $y'=4^x\\ln 4$."
+        },
+        {
+            q: "Tính đạo hàm của hàm số $y=-10\\sin x+9\\cos x$",
+            image: "4I.png",
+            options: ["$y'=-9\\sin x-10\\cos x$.", "$y'=-9\\sin x+10\\cos x$.", "$y'=9\\sin x-10\\cos x$.", "$y'=9\\sin x+10\\cos x$."],
+            correct: 0,
+            explain: "Áp dụng công thức đạo hàm: $(\\sin x)' = \\cos x$ và $(\\cos x)' = -\\sin x$. Ta có: $y' = -10(\\cos x) + 9(-\\sin x) = -10\\cos x - 9\\sin x = -9\\sin x - 10\\cos x$."
+        },
+        {
+            q: "Cho hình chóp S.ABCD có đáy là hình chữ nhật, $SA \\perp (ABCD)$. Biết $AB=7a$, $AD=8a$. Gọi M là điểm thuộc cạnh SB sao cho $SM=MB$. Tính khoảng cách từ điểm M đến mặt phẳng (SAD).",
+            options: ["$\\frac{7}{2}a$.", "$8a$.", "$4a$.", "$14a$."],
+            correct: 0,
+            explain: "M là trung điểm SB $\\Rightarrow d(M, (SAD)) = \\frac{1}{2} d(B, (SAD))$. Do $SA \\perp (ABCD)$ và đáy là hình chữ nhật nên $BA \\perp SA$, $BA \\perp AD \\Rightarrow BA \\perp (SAD)$. Khoảng cách $d(B, (SAD)) = BA = 7a$. Vậy $d(M, (SAD)) = \\frac{7a}{2}$."
+        },
+        {
+            q: "Cho hàm số $y=f(x)$ xác định trên khoảng K và $x_{0}=4 \\in K$. Tìm khẳng định đúng.",
+            options: [
+                "$f'(4)=\\lim_{x\\rightarrow 4}\\frac{f(x)+f(4)}{x+4}$",
+                "$f'(4)=\\lim_{x\\rightarrow 4}\\frac{f(x)-f(4)}{x+4}$",
+                "$f'(4)=\\lim_{x\\rightarrow 4}\\frac{f(x)+\\hat{f}(4)}{x-4}$",
+                "$f'(4)=\\lim_{x\\rightarrow 4}\\frac{f(x)-f(4)}{x-4}$"
+            ],
+            correct: 3,
+            explain: "Theo định nghĩa đạo hàm của hàm số tại điểm $x_0$, ta có: $f'(x_0) = \\lim_{x\\rightarrow x_0}\\frac{f(x)-f(x_0)}{x-x_0}$. Thay $x_0 = 4$, khẳng định đúng là $f'(4)=\\lim_{x\\rightarrow 4}\\frac{f(x)-f(4)}{x-4}$."
+        },
+        {
+            q: "Tính đạo hàm của hàm số $y=\\sqrt{10x^{2}+15x+8}$.",
+            options: [
+                "$y'=\\frac{1}{(10x^{2}+15x+8)\\sqrt{10x^{2}+15x+8}}$",
+                "$y'=\\frac{1}{\\sqrt{10x^{2}+15x+8}}$",
+                "$y'=(20x+15)\\sqrt{10x^{2}+15x+8}$.",
+                "$y'=\\frac{20x+15}{2\\sqrt{10x^{2}+15x+8}}$"
+            ],
+            correct: 3,
+            explain: "Áp dụng công thức đạo hàm hàm hợp $(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}$. Với $u = 10x^2+15x+8 \\Rightarrow u' = 20x+15$. Vậy $y' = \\frac{20x+15}{2\\sqrt{10x^2+15x+8}}$."
+        },
+        {
+            q: "Cho hình chóp S.ABCD có đáy là hình chữ nhật, $SA \\perp (ABCD)$. Tìm khẳng định đúng?",
+            image: "8I.png",
+            options: ["$SC\\perp(SAB)$.", "$AD\\perp(SCD)$.", "$AB\\perp(SDB)$.", "$AD\\perp(SAB)$."],
+            correct: 3,
+            explain: "Vì $SA \\perp (ABCD)$ nên $SA \\perp AD$. Mà ABCD là hình chữ nhật nên $AB \\perp AD$. Suy ra $AD \\perp (SAB)$. Các đáp án khác sai."
+        },
+        {
+            q: "Cho A và B là hai biến cố xung khắc. Biết $P(A)=0,37$ và $P(B)=0,2$. Tính xác suất của biến cố $A\\cup B$.",
+            options: ["0,07.", "0,5.", "0,57.", "0,3."],
+            correct: 2,
+            explain: "Vì A và B là hai biến cố xung khắc nên $P(A \\cup B) = P(A) + P(B) = 0,37 + 0,2 = 0,57$."
+        },
+        {
+            q: "Tìm tập xác định của hàm số $y=\\log_{3}(2x+4)$.",
+            options: [
+                "$D=(-2;+\\infty)$.",
+                "$D=(-\\infty;-2)$.",
+                "$D=\\mathbb{R}\\backslash\\{-\\frac{1}{2}\\}$",
+                "$D=\\mathbb{R}\\backslash\\{-2\\}$."
+            ],
+            correct: 0,
+            explain: "Hàm số logarit xác định khi biểu thức dưới dấu logarit lớn hơn 0. Điều kiện: $2x + 4 > 0 \\Leftrightarrow 2x > -4 \\Leftrightarrow x > -2$. Vậy tập xác định $D = (-2; +\\infty)$."
+        },
+        {
+            q: "Cho hình lăng trụ $A_{1}B_{1}C_{1}D_{1}$ có 6 mặt đều là hình vuông. Tính góc giữa hai đường thẳng $AB_{1}$ và $CD_{1}$.",
+            image: "11I.png",
+            options: ["$90^{\\circ}$", "$15^{\\circ}$", "$60^{\\circ}$.", "$39^{\\circ}$"],
+            correct: 0,
+            explain: "Hình lăng trụ có 6 mặt đều là hình vuông chính là hình lập phương. Ta có $CD_1 // BA_1$. Do đó góc giữa $AB_1$ và $CD_1$ bằng góc giữa $AB_1$ và $BA_1$. Vì mặt bên $ABB_1A_1$ là hình vuông nên 2 đường chéo vuông góc với nhau, tức là góc bằng $90^\\circ$."
+        },
+        {
+            q: "Cho A và B là hai biến cố độc lập. Biết $P(A)=0,8$ và $P(B)=0,45$. Tính xác suất của biến cố AB.",
+            options: ["0,09.", "0,36.", "0,44.", "0,11."],
+            correct: 1,
+            explain: "Vì A và B là hai biến cố độc lập nên xác suất của biến cố giao AB là: $P(AB) = P(A) \\cdot P(B) = 0,8 \\cdot 0,45 = 0,36$."
+        }
+    ],
+    part2: [
+        {
+            q: "Cho hình chóp S.ABCD có đáy ABCD là hình chữ nhật tâm O, SA vuông góc với mặt phẳng (ABCD). Biết $AB=a$, $AD=2a$, $SA=a\\sqrt{5}$.",
+            statements: [
+                { text: "$BC\\perp SA.$", answer: "D" },
+                { text: "$BD\\perp(SAC).$", answer: "S" },
+                { text: "Gọi $\\alpha$ là góc giữa SC và mặt phẳng (ABCD). Khi đó $\\alpha>60^{\\circ}$.", answer: "S" },
+                { text: "Gọi $\\varphi$ là góc giữa mặt phẳng (SBD) và mặt phẳng (ABCD). Khi đó $\\tan \\varphi=\\frac{3}{2}$.", answer: "S" }
+            ],
+            explain: "a) Đúng: Vì $SA \\perp (ABCD)$ mà $BC \\subset (ABCD)$ nên $BC \\perp SA$.<br>b) Sai: Vì ABCD là hình chữ nhật, 2 đường chéo không vuông góc, nên BD không vuông góc với AC, dẫn đến BD không vuông góc (SAC).<br>c) Sai: Hình chiếu của SC lên (ABCD) là AC. Góc $\\alpha = \\widehat{SCA}$. $AC = \\sqrt{a^2+(2a)^2}=a\\sqrt{5}$. $\\tan \\alpha = \\frac{SA}{AC} = \\frac{a\\sqrt{5}}{a\\sqrt{5}} = 1 \\Rightarrow \\alpha = 45^\\circ$. Do đó $\\alpha < 60^\\circ$.<br>d) Sai: Kẻ $AK \\perp BD$, góc $\\varphi = \\widehat{SKA}$. $AK = \\frac{AB.AD}{BD} = \\frac{2a^2}{a\\sqrt{5}} = \\frac{2a}{\\sqrt{5}}$. $\\tan \\varphi = \\frac{SA}{AK} = \\frac{a\\sqrt{5}}{\\frac{2a}{\\sqrt{5}}} = \\frac{5}{2} = 2.5$. Mệnh đề ghi $3/2$ là sai."
+        },
+        {
+            q: "Một vật chuyển động thẳng có quãng đường di chuyển được xác định bởi phương trình $s(t)= 2t^{2}+t-1$ trong đó s tính bằng mét và t tính bằng giây.",
+            statements: [
+                { text: "$s'(t_{0})=\\lim_{t\\rightarrow t_{0}}\\frac{s(t)-s(t_{0})}{t-t_{0}}$ là Tốc độ tức thời của chuyển động tại thời điểm $t_{0}$.", answer: "D" },
+                { text: "Tại thời điểm $t=2$ tốc độ tức thời của chuyển động là $10m/s$.", answer: "S" },
+                { text: "$s(3)-s'(1)=3$.", answer: "S" },
+                { text: "Phương trình $s(t)-[(t+1)\\cdot s(t)]'+27=0$ có một nghiệm là số nguyên.", answer: "D" }
+            ],
+            explain: "a) Đúng: Theo ý nghĩa vật lý của đạo hàm.<br>b) Sai: $v(t) = s'(t) = 4t + 1$. Tại $t=2 \\Rightarrow v(2) = 4(2)+1 = 9$ (m/s). Mệnh đề ghi 10 là sai.<br>c) Sai: $s(3) = 2(3^2)+3-1 = 20$. $s'(1) = 4(1)+1 = 5$. Vậy $s(3) - s'(1) = 20 - 5 = 15 \\neq 3$.<br>d) Đúng: $[(t+1)(2t^2+t-1)]' = (2t^3+3t^2-1)' = 6t^2+6t$. Phương trình trở thành: $(2t^2+t-1) - (6t^2+6t) + 27 = 0 \\Leftrightarrow -4t^2 - 5t + 26 = 0$. Phương trình có nghiệm $t = 2$ và $t = -13/4$. Có nghiệm $t=2$ là số nguyên."
+        },
+        {
+            q: "Cho hàm số $y=f(x)=(\\frac{1}{2})^{x}$. Khi đó",
+            statements: [
+                { text: "Với hai số thực $a<b$ bất kì, ta luôn có $f(a)>f(b)$.", answer: "D" },
+                { text: "Đồ thị của hàm số đã cho luôn nằm phía trên trục hoành.", answer: "D" },
+                { text: "Tập xác định của hàm số đã cho là $(0;+\\infty)$.", answer: "S" },
+                { text: "Tập nghiệm của bất phương trình $1<f(x)<4$ có đúng một phần tử nguyên dương.", answer: "S" }
+            ],
+            explain: "a) Đúng: Cơ số $a = \\frac{1}{2} < 1$ nên hàm số nghịch biến, do đó $a < b \\Rightarrow f(a) > f(b)$.<br>b) Đúng: Tập giá trị của hàm mũ luôn dương $(y > 0)$, đồ thị nằm trên trục hoành.<br>c) Sai: Tập xác định của hàm số mũ là $\\mathbb{R}$.<br>d) Sai: $1 < (1/2)^x < 4 \\Leftrightarrow (1/2)^0 < (1/2)^x < (1/2)^{-2} \\Leftrightarrow 0 > x > -2$. Khoảng $(-2; 0)$ không chứa phần tử nguyên dương nào."
+        },
+        {
+            q: "Hai người độc lập nhau ném bóng vào rổ. Mỗi người ném vào rổ của mình một quả bóng. Biết rằng xác suất ném bóng vào được rổ của từng người tương ứng là 0,2 và 0,5.<br>• Gọi A là biến cố: “Người thứ nhất ném bóng vào được rổ”.<br>• Gọi B là biến cố: “Người thứ hai ném bóng vào được rổ”.<br>• Gọi X là biến cố “Cả hai cùng ném bóng vào được rổ”.<br>• Gọi Y là biến cố “Chỉ có một người ném bóng vào được rổ”.",
+            statements: [
+                { text: "Biến cố $Y=A\\cup B$.", answer: "S" },
+                { text: "Xác xuất của biến cố X là $P(X)=0,1$.", answer: "D" },
+                { text: "Biến cố $X=AB$.", answer: "D" },
+                { text: "Xác xuất của biến cố Y là $P(Y)=0,5$.", answer: "D" }
+            ],
+            explain: "a) Sai: $A \\cup B$ là biến cố \"Có ít nhất 1 người ném trúng\", không phải \"Chỉ có 1 người\".<br>b) Đúng: $P(X) = P(A \\cap B) = P(A)\\cdot P(B) = 0,2 \\cdot 0,5 = 0,1$.<br>c) Đúng: Ký hiệu AB đồng nghĩa với $A \\cap B$ (biến cố giao).<br>d) Đúng: $P(Y) = P(A\\overline{B} \\cup \\overline{A}B) = 0,2(1-0,5) + (1-0,2)0,5 = 0,1 + 0,4 = 0,5$."
+        }
+    ],
+    part3: [
+        {
+            q: "Cho hình chóp S.ABCD có đáy ABCD là hình chữ nhật tâm O, SA vuông góc với mặt phẳng (ABCD). Biết $AB=10$, $AD=20$, $SA=10\\sqrt{5}$. Kẻ AM vuông góc với SB tại M. Tính khoảng cách từ điểm M đến mặt phẳng (SAC). (kết quả làm tròn đến hàng phần trăm)",
+            correct: "7.45",
+            explain: "Ta có $SB = \\sqrt{SA^2+AB^2} = \\sqrt{500+100} = 10\\sqrt{6}$.<br>Trong $\\Delta SAB$, hệ thức lượng $SM \\cdot SB = SA^2 \\Rightarrow \\frac{SM}{SB} = \\frac{SA^2}{SB^2} = \\frac{500}{600} = \\frac{5}{6}$.<br>Kẻ $BH \\perp AC$, ta chứng minh được $BH \\perp (SAC) \\Rightarrow d(B, (SAC)) = BH$.<br>Trong $\\Delta ABC$ vuông: $\\frac{1}{BH^2} = \\frac{1}{10^2} + \\frac{1}{20^2} \\Rightarrow BH = 4\\sqrt{5}$.<br>Tỉ số k/c: $\\frac{d(M, (SAC))}{d(B, (SAC))} = \\frac{SM}{SB} = \\frac{5}{6} \\Rightarrow d = \\frac{5}{6} \\cdot 4\\sqrt{5} \\approx 7.45$."
+        },
+        {
+            q: "Cho A và B là hai biến cố độc lập. Biết $P(A)=0,4$ và $P(B)=0,92$. Tính xác suất của biến cố $P(A\\overline{B})$ (kết quả làm tròn đến hàng phần trăm).",
+            correct: "0.03",
+            explain: "Hai biến cố độc lập nên $P(A\\overline{B}) = P(A) \\cdot P(\\overline{B}) = P(A) \\cdot (1 - P(B)) = 0,4 \\cdot (1 - 0,92) = 0,4 \\cdot 0,08 = 0,032$. Làm tròn đến hàng phần trăm là 0.03."
+        },
+        {
+            q: "Có bao nhiêu số nguyên $x$ thỏa bất phương trình $\\log_{3}(x-12)<4$",
+            correct: "80",
+            explain: "Điều kiện: $x - 12 > 0 \\Leftrightarrow x > 12$.<br>Bất phương trình $\\Leftrightarrow x - 12 < 3^4 = 81 \\Leftrightarrow x < 93$.<br>Vậy $12 < x < 93$. Các số nguyên thỏa mãn là $\\{13; 14; ...; 92\\}$. Số lượng: $92 - 13 + 1 = 80$ số."
+        },
+        {
+            q: "Một vật chuyển động thẳng không đều xác định bởi phương trình $s(t)=5t^{2}+8t+6$, trong đó s tính bằng mét và t tính bằng giây. Tính vận tốc tức thời của chuyển động tại thời điểm $t=5$.",
+            correct: "58",
+            explain: "Vận tốc tức thời là đạo hàm của quãng đường: $v(t) = s'(t) = 10t + 8$.<br>Tại thời điểm $t = 5$, vận tốc là $v(5) = 10(5) + 8 = 58$ (m/s)."
+        },
+        {
+            q: "Cho khối chóp tam giác đều S.ABC có cạnh đáy bằng $2\\sqrt{15}$, góc giữa cạnh bên và mặt đáy bằng $60^{\\circ}$. Thể tích V của khối chóp S.ABC (kết quả làm tròn đến hàng phần chục).",
+            correct: "67.1",
+            explain: "Diện tích đáy ABC là tg đều: $S = \\frac{a^2\\sqrt{3}}{4} = \\frac{(2\\sqrt{15})^2\\sqrt{3}}{4} = 15\\sqrt{3}$.<br>Gọi G là trọng tâm đáy $\\Rightarrow SG \\perp (ABC)$. $AG = \\frac{2}{3} \\cdot \\frac{a\\sqrt{3}}{2} = 2\\sqrt{5}$.<br>Góc giữa cạnh bên và đáy là $\\widehat{SAG} = 60^\\circ$. Chiều cao $SG = AG \\cdot \\tan 60^\\circ = 2\\sqrt{5}\\cdot \\sqrt{3} = 2\\sqrt{15}$.<br>Thể tích $V = \\frac{1}{3} S \\cdot SG = \\frac{1}{3} \\cdot 15\\sqrt{3} \\cdot 2\\sqrt{15} = 30\\sqrt{5} \\approx 67.08$. Làm tròn đến phần chục là 67.1."
+        },
+        {
+            q: "Hai bạn Hòa và Bình cùng chơi cờ với nhau. Trong một ván cờ, xác suất Hòa thắng Bình là 0,3 và xác suất để Bình thắng Hòa là 0,4. Hai bạn dừng chơi khi có người thắng, người thua. Tính xác suất để hai bạn dừng chơi sau hai ván cờ.",
+            correct: "0.21",
+            explain: "Để dừng chơi sau ván thứ 2, ván 1 phải kết thúc HÒA, và ván 2 PHẢI CÓ người thắng.<br>Xác suất ván 1 hòa = $1 - 0,3 - 0,4 = 0,3$.<br>Xác suất ván 2 có người thắng = Xác suất Hòa thắng hoặc Bình thắng = $0,3 + 0,4 = 0,7$.<br>Xác suất chung = $0,3 \\cdot 0,7 = 0,21$."
+        }
+    ]
+};
+
+function renderExam() {
+    const container = document.getElementById('exam-container');
+    let html = '';
+
+    // Phần I
+    html += `<h3 class="text-xl font-bold mt-8 mb-4 border-b-2 border-red-600 pb-2">PHẦN I. TRẮC NGHIỆM 4 PHƯƠNG ÁN (0.5 điểm / câu)</h3>`;
+    examData.part1.forEach((q, i) => {
+        html += `<div class="question-box" id="p1-q${i}">`;
+        html += `<p class="font-bold mb-2">Câu ${i + 1}. <span class="font-normal">${q.q}</span></p>`;
+        if (q.image) {
+            html += `<img src="${q.image}" alt="Hình câu ${i+1}" class="my-4 max-h-48 rounded border border-gray-300" onerror="this.style.display='none'">`;
+        }
+        html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3">`;
+        q.options.forEach((opt, j) => {
+            const letter = ['A', 'B', 'C', 'D'][j];
+            html += `<label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                        <input type="radio" name="p1_q${i}" value="${j}" class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                        <span><strong>${letter}.</strong> ${opt}</span>
+                     </label>`;
+        });
+        html += `</div>`;
+        html += `<div class="explain-box" id="explain_p1_q${i}"></div>`;
+        html += `</div>`;
+    });
+
+    // Phần II
+    html += `<h3 class="text-xl font-bold mt-8 mb-4 border-b-2 border-red-600 pb-2">PHẦN II. TRẮC NGHIỆM ĐÚNG SAI (1 điểm / câu)</h3>`;
+    html += `<p class="text-sm italic mb-4">Luật điểm: Đúng 1 ý: 0.1đ | Đúng 2 ý: 0.25đ | Đúng 3 ý: 0.5đ | Đúng 4 ý: 1đ</p>`;
+    examData.part2.forEach((q, i) => {
+        html += `<div class="question-box" id="p2-q${i}">`;
+        html += `<p class="font-bold mb-2">Câu ${i + 1}. <span class="font-normal">${q.q}</span></p>`;
+        html += `<table class="w-full mt-4 border-collapse border border-gray-300">
+                    <tr class="bg-gray-100">
+                        <th class="border border-gray-300 p-2 text-left">Phát biểu</th>
+                        <th class="border border-gray-300 p-2 text-center w-20">Đúng</th>
+                        <th class="border border-gray-300 p-2 text-center w-20">Sai</th>
+                    </tr>`;
+        q.statements.forEach((stmt, j) => {
+            const letter = ['a', 'b', 'c', 'd'][j];
+            html += `<tr>
+                        <td class="border border-gray-300 p-2"><strong>${letter})</strong> ${stmt.text}</td>
+                        <td class="border border-gray-300 p-2 text-center">
+                            <input type="radio" name="p2_q${i}_s${j}" value="D" class="w-5 h-5 text-green-600 focus:ring-green-500 cursor-pointer">
+                        </td>
+                        <td class="border border-gray-300 p-2 text-center">
+                            <input type="radio" name="p2_q${i}_s${j}" value="S" class="w-5 h-5 text-red-600 focus:ring-red-500 cursor-pointer">
+                        </td>
+                     </tr>`;
+        });
+        html += `</table>`;
+        html += `<div class="explain-box" id="explain_p2_q${i}"></div>`;
+        html += `</div>`;
+    });
+
+    // Phần III
+    html += `<h3 class="text-xl font-bold mt-8 mb-4 border-b-2 border-red-600 pb-2">PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN (1 điểm / câu)</h3>`;
+    examData.part3.forEach((q, i) => {
+        html += `<div class="question-box" id="p3-q${i}">`;
+        html += `<p class="font-bold mb-3">Câu ${i + 1}. <span class="font-normal">${q.q}</span></p>`;
+        html += `<div class="flex items-center space-x-3">
+                    <label class="font-bold text-gray-700">Đáp án:</label>
+                    <input type="text" id="p3_q${i}" class="border-2 border-gray-300 rounded px-3 py-2 w-48 focus:border-blue-500 focus:outline-none" placeholder="Nhập đáp án...">
+                 </div>`;
+        html += `<div class="explain-box" id="explain_p3_q${i}"></div>`;
+        html += `</div>`;
+    });
+
+    container.innerHTML = html;
+}
+
+function submitExam() {
+    let totalScore = 0;
+
+    // Chấm điểm Phần 1
+    examData.part1.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="p1_q${i}"]:checked`);
+        const explainBox = document.getElementById(`explain_p1_q${i}`);
+        let statusHtml = '';
+        
+        if (selected) {
+            if (parseInt(selected.value) === q.correct) {
+                totalScore += 0.5;
+                statusHtml = `<span class="correct-text">✓ Trả lời đúng! (+0.5đ)</span>`;
+            } else {
+                statusHtml = `<span class="wrong-text">✗ Sai. Trả lời của bạn: ${['A','B','C','D'][parseInt(selected.value)]} - Đáp án đúng: ${['A','B','C','D'][q.correct]}</span>`;
+            }
+        } else {
+            statusHtml = `<span class="wrong-text">✗ Bạn chưa làm câu này. Đáp án đúng là: ${['A','B','C','D'][q.correct]}</span>`;
+        }
+
+        explainBox.innerHTML = `${statusHtml}<br><div class="mt-2 text-gray-700"><strong>Lời giải:</strong> ${q.explain}</div>`;
+        explainBox.style.display = 'block';
+        
+        // Disable inputs
+        document.querySelectorAll(`input[name="p1_q${i}"]`).forEach(inp => inp.disabled = true);
+    });
+
+    // Chấm điểm Phần 2
+    examData.part2.forEach((q, i) => {
+        let correctCount = 0;
+        let selectedArr = [];
+        
+        q.statements.forEach((stmt, j) => {
+            const selected = document.querySelector(`input[name="p2_q${i}_s${j}"]:checked`);
+            if (selected && selected.value === stmt.answer) {
+                correctCount++;
+            }
+            selectedArr.push(selected ? selected.value : 'Trống');
+            document.querySelectorAll(`input[name="p2_q${i}_s${j}"]`).forEach(inp => inp.disabled = true);
+        });
+
+        let part2Score = 0;
+        if (correctCount === 4) part2Score = 1;
+        else if (correctCount === 3) part2Score = 0.5;
+        else if (correctCount === 2) part2Score = 0.25;
+        else if (correctCount === 1) part2Score = 0.1;
+
+        totalScore += part2Score;
+
+        const explainBox = document.getElementById(`explain_p2_q${i}`);
+        let colorClass = part2Score === 1 ? 'correct-text' : (part2Score > 0 ? 'text-yellow-600 font-bold' : 'wrong-text');
+        
+        explainBox.innerHTML = `<span class="${colorClass}">Bạn đúng ${correctCount}/4 ý. Điểm đạt được: ${part2Score}đ.</span>
+                                <br><div class="mt-2 text-gray-700"><strong>Lời giải chi tiết:</strong><br>${q.explain}</div>`;
+        explainBox.style.display = 'block';
+    });
+
+    // Chấm điểm Phần 3
+    examData.part3.forEach((q, i) => {
+        const inputEl = document.getElementById(`p3_q${i}`);
+        const userAns = inputEl.value.trim().replace(',', '.'); // Hỗ trợ dấu phẩy thành dấu chấm thập phân
+        const explainBox = document.getElementById(`explain_p3_q${i}`);
+        
+        if (userAns === q.correct) {
+            totalScore += 1;
+            explainBox.innerHTML = `<span class="correct-text">✓ Trả lời đúng! (+1đ)</span>`;
+        } else {
+            let msg = userAns === "" ? "Bạn chưa nhập đáp án." : `Sai. Trả lời của bạn: ${inputEl.value}`;
+            explainBox.innerHTML = `<span class="wrong-text">✗ ${msg}. Đáp án đúng: ${q.correct}</span>`;
+        }
+
+        explainBox.innerHTML += `<br><div class="mt-2 text-gray-700"><strong>Lời giải:</strong><br>${q.explain}</div>`;
+        explainBox.style.display = 'block';
+        inputEl.disabled = true;
+    });
+
+    // Cập nhật điểm và giao diện
+    document.getElementById('total-score').innerText = totalScore;
+    document.getElementById('result-board').classList.remove('hidden');
+    document.getElementById('submit-btn').style.display = 'none';
+    
+    // Cuộn lên kết quả
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Cập nhật lại giao diện toán học cho các thẻ giải thích vừa hiện
+    if (typeof MathJax !== 'undefined') {
+        MathJax.typesetPromise();
+    }
+}
+
+// Chạy khi trang load xong
+window.onload = () => {
+    renderExam();
+    // Yêu cầu thư viện MathJax dịch công thức toán học ngay sau khi render xong giao diện
+    if (typeof MathJax !== 'undefined') {
+        MathJax.typesetPromise();
+    }
+};
+</script>
+
+</body>
+</html>
